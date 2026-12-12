@@ -1,0 +1,14 @@
+export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const dash=v=>v==null||v===''?'<span class="mut">not provided</span>':esc(v);
+const F=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+export const usd=v=>typeof v==='number'&&isFinite(v)?F.format(v):dash(null);
+export const pct=v=>typeof v==='number'&&isFinite(v)?v.toFixed(1)+'%':dash(null);
+export const yn=v=>v===true?'yes':v===false?'no':dash(null);
+const ST=['confirmed','pending','unavailable','partial_window','projected'];
+export const chip=s=>ST.includes(s)?`<span class="chip ${s}">${s.replace('_',' ')}</span>`:`<span class="chip unavailable">status unknown</span>`;
+export const tag=id=>id?`<a class="tag" href="#evidence/${encodeURIComponent(id)}">${esc(id)}</a>`:'';
+export const tags=a=>(a||[]).map(tag).join(' ')||dash(null);
+export const kpi=(k,v)=>`<div class="card"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
+export const empty=m=>`<div class="state">${esc(m)}</div>`;
+export const table=(h,rows)=>rows.length?`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr${r.hl?' class="hl"':''}>${r.c.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:empty('Nothing to show yet.');
+export const rows=a=>a.map(c=>({c}));
