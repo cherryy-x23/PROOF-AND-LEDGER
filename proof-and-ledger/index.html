@@ -1,93 +1,441 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Proof & Ledger | Evidence-backed marketing budgets</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fbf3e8;--pn:#fffaf2;--ink:#1c1a17;--mut:#6f675c;--red:#b3261e;--teal:#0d7680;--gold:#f2a600;--vio:#6a4ce2;--pink:#ee7fac}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(28,26,23,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(28,26,23,.06) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-x:hidden}
-.px{font-family:'Press Start 2P',monospace}.vt{font-family:'VT323',monospace}.sf{font-family:'DM Serif Display',Georgia,serif}
-svg{image-rendering:pixelated;shape-rendering:crispEdges;display:block}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;border-bottom:3px solid var(--ink);background:var(--pn);position:relative;z-index:5;flex-wrap:wrap;gap:10px}
-header b{font:12px 'Press Start 2P',monospace}header nav{display:flex;gap:18px;font:22px 'VT323',monospace}header a{color:var(--ink);text-decoration:none}header nav a:hover{color:var(--red)}
-.hero,.sec{position:relative;padding:60px 5vw}
-.wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.blink{font:12px 'Press Start 2P',monospace;color:var(--red);animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
-h1{font:clamp(26px,5vw,52px)/1.25 'Press Start 2P',monospace;margin:14px 0;text-shadow:4px 4px 0 var(--gold)}
-h1 span{color:var(--red)}
-.tag{font:clamp(22px,3vw,32px)/1.25 'DM Serif Display',serif;font-style:italic;margin:0 0 24px;max-width:30ch}
-.btn{display:inline-block;font:12px 'Press Start 2P',monospace;padding:14px 18px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;box-shadow:5px 5px 0 var(--red);margin:0 14px 14px 0}
-.btn.alt{background:var(--pn);color:var(--ink);box-shadow:5px 5px 0 var(--teal)}.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
-.win{background:var(--pn);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
-.win .tb{background:var(--ink);color:var(--bg);font:20px 'VT323',monospace;padding:2px 10px;display:flex;justify-content:space-between}
-.win .bd{padding:16px}
-.row{display:flex;align-items:center;gap:10px;margin:10px 0;font:20px 'VT323',monospace}.row u{text-decoration:none;width:86px}
-.bar{flex:1;height:16px;border:2px solid var(--ink);background:var(--bg)}.bar i{display:block;height:100%;background:var(--red)}
-.kp{display:flex;gap:8px;margin-bottom:6px}.kp div{flex:1;border:2px solid var(--ink);padding:4px 8px;font:18px 'VT323',monospace}.kp b{display:block;font:11px 'Press Start 2P',monospace;margin-top:2px}
-.st{position:absolute;z-index:1;font:21px 'VT323',monospace;padding:3px 12px;background:var(--pn);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r));white-space:nowrap}
-h2{font:clamp(16px,2.4vw,24px)/1.4 'Press Start 2P',monospace;margin:0 0 28px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.card{background:var(--pn);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px}
-.card h3{font:13px/1.5 'Press Start 2P',monospace;margin:12px 0 8px}.card p{margin:0;color:var(--mut)}
-.mod{background:var(--pn);border:3px solid var(--ink);padding:14px;font:22px 'VT323',monospace;box-shadow:4px 4px 0 var(--teal)}.mod small{display:block;font:17px 'VT323',monospace;color:var(--mut)}
-.band{background:var(--ink);color:var(--bg)}.band h2{color:var(--gold)}.band p{max-width:52ch}
-footer{padding:26px 5vw;border-top:3px solid var(--ink);background:var(--pn);font:20px 'VT323',monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.st.hide{display:none}}
-@media(prefers-reduced-motion:reduce){.blink{animation:none}}
-</style></head><body>
-<header><b>PROOF &amp; LEDGER</b><nav><a href="#how">How it works</a><a href="#modules">Modules</a><a href="#principles">Principles</a><a href="app.html">Open app</a></nav></header>
+<html lang="en">
 
-<section class="hero">
-<span class="st" style="--r:-8deg;top:30px;left:3vw">Verified evidence</span>
-<span class="st hide" style="--r:6deg;top:44%;left:1vw;background:var(--gold)">Top pick</span>
-<span class="st" style="--r:5deg;top:20px;right:4vw;border-style:dashed">Projected</span>
-<span class="st hide" style="--r:-5deg;bottom:30px;right:6vw;color:var(--red)">Over spend limit</span>
-<span class="st hide" style="--r:4deg;bottom:24px;left:30%;background:var(--bg)">Keep unallocated</span>
-<div class="wrap">
-<div>
-<div class="blink">&#9733; PRESS START TO ALLOCATE</div>
-<h1>PROOF<br><span>&amp;</span> LEDGER</h1>
-<p class="tag">Every dollar, with receipts.</p>
-<p style="max-width:48ch">An AI budget desk for marketing teams. It reads the briefs, checks the limits, weighs the A/B tests, and shows its evidence before it recommends where money goes.</p>
-<p style="margin-top:26px"><a class="btn" href="app.html">OPEN DASHBOARD</a><a class="btn alt" href="#how">HOW IT WORKS</a></p>
-</div>
-<div class="win"><div class="tb"><span>case_0142.exe</span><span>x</span></div><div class="bd">
-<div class="kp"><div>Requested<b>$120K</b></div><div>Allocated<b>$94K</b></div><div>Left<b style="color:var(--red)">$26K</b></div></div>
-<div class="row"><u>AD-114</u><span class="bar"><i style="width:84%"></i></span>42%</div>
-<div class="row"><u>AD-087</u><span class="bar"><i style="width:56%"></i></span>28%</div>
-<div class="row"><u>AD-203</u><span class="bar"><i style="width:18%"></i></span>9%</div>
-<div style="display:flex;gap:10px;align-items:center;margin-top:12px"><span data-s="check" data-z="5"></span><span class="vt" style="font-size:20px">Totals reconcile. Sample view, not real data.</span></div>
-</div></div></div></section>
+<head>
+    <meta charset="utf-8">
+    <title>Proof & Ledger | Evidence-backed marketing budgets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=DM+Serif+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fbf3e8;
+            --pn: #fffaf2;
+            --ink: #1c1a17;
+            --mut: #6f675c;
+            --red: #b3261e;
+            --teal: #0d7680;
+            --gold: #f2a600;
+            --vio: #6a4ce2;
+            --pink: #ee7fac
+        }
 
-<section class="sec" id="how"><div class="wrap"><h2>HOW IT WORKS</h2>
-<div class="g3">
-<div class="card"><span data-s="glass" data-z="6"></span><h3>1. READ THE EVIDENCE</h3><p>Briefs, delivery history, outcomes, creatives, and finished A/B tests, each linked to its source record.</p></div>
-<div class="card"><span data-s="book" data-z="6"></span><h3>2. CHECK THE RULES</h3><p>Campaign goals, secondary metric limits, eligible audiences and placements, and per-ad spend caps.</p></div>
-<div class="card"><span data-s="coin" data-z="6"></span><h3>3. ALLOCATE OR HOLD</h3><p>Money goes where evidence is strong. The rest stays unallocated, with the reason written down.</p></div>
-</div></div>
-<span class="st hide" style="--r:-6deg;top:12px;right:5vw;background:var(--pink)">Pending data</span></section>
+        * {
+            box-sizing: border-box
+        }
 
-<section class="sec" id="modules"><div class="wrap"><h2>NINE MODULES</h2>
-<div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-<div class="mod">Dashboard<small>the big picture</small></div><div class="mod">Campaigns<small>30 clients, one view</small></div><div class="mod">New decision<small>start a case</small></div>
-<div class="mod">AI analysis<small>ten stages, honest status</small></div><div class="mod">Creative<small>copy, images, video</small></div><div class="mod">A/B testing<small>done and proposed</small></div>
-<div class="mod">Budget allocation<small>with reconciliation</small></div><div class="mod">Evidence<small>why yes, why no</small></div><div class="mod">History<small>every past decision</small></div>
-</div></div>
-<span class="st hide" style="--r:5deg;bottom:14px;left:4vw;background:var(--gold)">Test this next</span></section>
+        html {
+            scroll-behavior: smooth
+        }
 
-<section class="sec band" id="principles"><div class="wrap"><div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><span data-s="star" data-z="8"></span><div><h2>NO FORCED SPENDING</h2>
-<p>Pending, partial, and projected data are labeled as such. If the evidence is thin, the budget stays put. Spending all of it is never the goal.</p></div></div></div></section>
+        body {
+            margin: 0;
+            background: var(--bg);
+            background-image: linear-gradient(rgba(28, 26, 23, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 26, 23, .06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink);
+            font: 17px/1.6 system-ui, sans-serif;
+            overflow-x: hidden
+        }
 
-<footer><span>&copy; 2026 Proof &amp; Ledger</span><span>built for HackerRank Orchestrate</span></footer>
-<script>
-const P={K:'#1c1a17',Y:'#f2a600',O:'#b36b00',W:'#fffaf2',R:'#b3261e',T:'#0d7680'};
-const S={coin:['..KKKK..','.KYYYYK.','KYYYOYYK','KYYOOYYK','KYYYOYYK','KYYYOYYK','.KYYYYK.','..KKKK..'],
-star:['...KK...','..KYYK..','KKKYYKKK','KYYYYYYK','.KYYYYK.','.KYYYYK.','KYYKKYYK','KKK..KKK'],
-glass:['.KKKK...','KWWWWK..','KWWWWK..','KWWWWK..','.KKKKK..','.....KK.','......KK','.......K'],
-book:['KKKKKKKK','KRRRRRRK','KRWWWWRK','KRRRRRRK','KRWWWWRK','KRRRRRRK','KRRRRRRK','KKKKKKKK'],
-check:['........','.......T','......TT','T....TT.','TT..TT..','.TTTT...','..TT....','........']};
-document.querySelectorAll('[data-s]').forEach(e=>{const g=S[e.dataset.s],z=+e.dataset.z;let r='';g.forEach((l,y)=>[...l].forEach((c,x)=>{if(P[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[c]}"/>`}));e.innerHTML=`<svg width="${8*z*2}" height="${8*z*2}" viewBox="0 0 8 8" aria-hidden="true">${r}</svg>`});
-</script></body></html>
+        .px {
+            font-family: 'Press Start 2P', monospace
+        }
+
+        .vt {
+            font-family: 'VT323', monospace
+        }
+
+        .sf {
+            font-family: 'DM Serif Display', Georgia, serif
+        }
+
+        svg {
+            image-rendering: pixelated;
+            shape-rendering: crispEdges;
+            display: block
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5vw;
+            border-bottom: 3px solid var(--ink);
+            background: var(--pn);
+            position: relative;
+            z-index: 5;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        header b {
+            font: 12px 'Press Start 2P', monospace
+        }
+
+        header nav {
+            display: flex;
+            gap: 18px;
+            font: 22px 'VT323', monospace
+        }
+
+        header a {
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        header nav a:hover {
+            color: var(--red)
+        }
+
+        .hero,
+        .sec {
+            position: relative;
+            padding: 60px 5vw
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .blink {
+            font: 12px 'Press Start 2P', monospace;
+            color: var(--red);
+            animation: b 1s steps(2) infinite
+        }
+
+        @keyframes b {
+            50% {
+                opacity: 0
+            }
+        }
+
+        h1 {
+            font: clamp(26px, 5vw, 52px)/1.25 'Press Start 2P', monospace;
+            margin: 14px 0;
+            text-shadow: 4px 4px 0 var(--gold)
+        }
+
+        h1 span {
+            color: var(--red)
+        }
+
+        .tag {
+            font: clamp(22px, 3vw, 32px)/1.25 'DM Serif Display', serif;
+            font-style: italic;
+            margin: 0 0 24px;
+            max-width: 30ch
+        }
+
+        .btn {
+            display: inline-block;
+            font: 12px 'Press Start 2P', monospace;
+            padding: 14px 18px;
+            border: 3px solid var(--ink);
+            background: var(--ink);
+            color: var(--bg);
+            text-decoration: none;
+            box-shadow: 5px 5px 0 var(--red);
+            margin: 0 14px 14px 0
+        }
+
+        .btn.alt {
+            background: var(--pn);
+            color: var(--ink);
+            box-shadow: 5px 5px 0 var(--teal)
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--red)
+        }
+
+        .win {
+            background: var(--pn);
+            border: 3px solid var(--ink);
+            box-shadow: 8px 8px 0 var(--ink)
+        }
+
+        .win .tb {
+            background: var(--ink);
+            color: var(--bg);
+            font: 20px 'VT323', monospace;
+            padding: 2px 10px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .win .bd {
+            padding: 16px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            font: 20px 'VT323', monospace
+        }
+
+        .row u {
+            text-decoration: none;
+            width: 86px
+        }
+
+        .bar {
+            flex: 1;
+            height: 16px;
+            border: 2px solid var(--ink);
+            background: var(--bg)
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--red)
+        }
+
+        .kp {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px
+        }
+
+        .kp div {
+            flex: 1;
+            border: 2px solid var(--ink);
+            padding: 4px 8px;
+            font: 18px 'VT323', monospace
+        }
+
+        .kp b {
+            display: block;
+            font: 11px 'Press Start 2P', monospace;
+            margin-top: 2px
+        }
+
+        .st {
+            position: absolute;
+            z-index: 1;
+            font: 21px 'VT323', monospace;
+            padding: 3px 12px;
+            background: var(--pn);
+            border: 3px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(var(--r));
+            white-space: nowrap
+        }
+
+        h2 {
+            font: clamp(16px, 2.4vw, 24px)/1.4 'Press Start 2P', monospace;
+            margin: 0 0 28px
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            background: var(--pn);
+            border: 3px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 20px
+        }
+
+        .card h3 {
+            font: 13px/1.5 'Press Start 2P', monospace;
+            margin: 12px 0 8px
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--mut)
+        }
+
+        .mod {
+            background: var(--pn);
+            border: 3px solid var(--ink);
+            padding: 14px;
+            font: 22px 'VT323', monospace;
+            box-shadow: 4px 4px 0 var(--teal)
+        }
+
+        .mod small {
+            display: block;
+            font: 17px 'VT323', monospace;
+            color: var(--mut)
+        }
+
+        .band {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .band h2 {
+            color: var(--gold)
+        }
+
+        .band p {
+            max-width: 52ch
+        }
+
+        footer {
+            padding: 26px 5vw;
+            border-top: 3px solid var(--ink);
+            background: var(--pn);
+            font: 20px 'VT323', monospace;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        @media(max-width:800px) {
+            .hero .wrap {
+                grid-template-columns: 1fr
+            }
+
+            .st.hide {
+                display: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .blink {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><b>PROOF &amp; LEDGER</b>
+        <nav><a href="#how">How it works</a><a href="#modules">Modules</a><a href="#principles">Principles</a><a
+                href="app.html">Open app</a></nav>
+    </header>
+
+    <section class="hero">
+        <span class="st" style="--r:-8deg;top:30px;left:3vw">Verified evidence</span>
+        <span class="st hide" style="--r:6deg;top:44%;left:1vw;background:var(--gold)">Top pick</span>
+        <span class="st" style="--r:5deg;top:20px;right:4vw;border-style:dashed">Projected</span>
+        <span class="st hide" style="--r:-5deg;bottom:30px;right:6vw;color:var(--red)">Over spend limit</span>
+        <span class="st hide" style="--r:4deg;bottom:24px;left:30%;background:var(--bg)">Keep unallocated</span>
+        <div class="wrap">
+            <div>
+                <div class="blink">&#9733; PRESS START TO ALLOCATE</div>
+                <h1>PROOF<br><span>&amp;</span> LEDGER</h1>
+                <p class="tag">Every dollar, with receipts.</p>
+                <p style="max-width:48ch">An AI budget desk for marketing teams. It reads the briefs, checks the limits,
+                    weighs the A/B tests, and shows its evidence before it recommends where money goes.</p>
+                <p style="margin-top:26px"><a class="btn" href="app.html">OPEN DASHBOARD</a><a class="btn alt"
+                        href="#how">HOW IT WORKS</a></p>
+            </div>
+            <div class="win">
+                <div class="tb"><span>case_0142.exe</span><span>x</span></div>
+                <div class="bd">
+                    <div class="kp">
+                        <div>Requested<b>$120K</b></div>
+                        <div>Allocated<b>$94K</b></div>
+                        <div>Left<b style="color:var(--red)">$26K</b></div>
+                    </div>
+                    <div class="row"><u>AD-114</u><span class="bar"><i style="width:84%"></i></span>42%</div>
+                    <div class="row"><u>AD-087</u><span class="bar"><i style="width:56%"></i></span>28%</div>
+                    <div class="row"><u>AD-203</u><span class="bar"><i style="width:18%"></i></span>9%</div>
+                    <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><span data-s="check"
+                            data-z="5"></span><span class="vt" style="font-size:20px">Totals reconcile. Sample view, not
+                            real data.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="how">
+        <div class="wrap">
+            <h2>HOW IT WORKS</h2>
+            <div class="g3">
+                <div class="card"><span data-s="glass" data-z="6"></span>
+                    <h3>1. READ THE EVIDENCE</h3>
+                    <p>Briefs, delivery history, outcomes, creatives, and finished A/B tests, each linked to its source
+                        record.</p>
+                </div>
+                <div class="card"><span data-s="book" data-z="6"></span>
+                    <h3>2. CHECK THE RULES</h3>
+                    <p>Campaign goals, secondary metric limits, eligible audiences and placements, and per-ad spend
+                        caps.</p>
+                </div>
+                <div class="card"><span data-s="coin" data-z="6"></span>
+                    <h3>3. ALLOCATE OR HOLD</h3>
+                    <p>Money goes where evidence is strong. The rest stays unallocated, with the reason written down.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <span class="st hide" style="--r:-6deg;top:12px;right:5vw;background:var(--pink)">Pending data</span>
+    </section>
+
+    <section class="sec" id="modules">
+        <div class="wrap">
+            <h2>NINE MODULES</h2>
+            <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                <div class="mod">Dashboard<small>the big picture</small></div>
+                <div class="mod">Campaigns<small>30 clients, one view</small></div>
+                <div class="mod">New decision<small>start a case</small></div>
+                <div class="mod">AI analysis<small>ten stages, honest status</small></div>
+                <div class="mod">Creative<small>copy, images, video</small></div>
+                <div class="mod">A/B testing<small>done and proposed</small></div>
+                <div class="mod">Budget allocation<small>with reconciliation</small></div>
+                <div class="mod">Evidence<small>why yes, why no</small></div>
+                <div class="mod">History<small>every past decision</small></div>
+            </div>
+        </div>
+        <span class="st hide" style="--r:5deg;bottom:14px;left:4vw;background:var(--gold)">Test this next</span>
+    </section>
+
+    <section class="sec band" id="principles">
+        <div class="wrap">
+            <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><span data-s="star"
+                    data-z="8"></span>
+                <div>
+                    <h2>NO FORCED SPENDING</h2>
+                    <p>Pending, partial, and projected data are labeled as such. If the evidence is thin, the budget
+                        stays put. Spending all of it is never the goal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer><span>&copy; 2026 Proof &amp; Ledger</span><span>built for HackerRank Orchestrate</span></footer>
+    <script>
+        const P = { K: '#1c1a17', Y: '#f2a600', O: '#b36b00', W: '#fffaf2', R: '#b3261e', T: '#0d7680' };
+        const S = {
+            coin: ['..KKKK..', '.KYYYYK.', 'KYYYOYYK', 'KYYOOYYK', 'KYYYOYYK', 'KYYYOYYK', '.KYYYYK.', '..KKKK..'],
+            star: ['...KK...', '..KYYK..', 'KKKYYKKK', 'KYYYYYYK', '.KYYYYK.', '.KYYYYK.', 'KYYKKYYK', 'KKK..KKK'],
+            glass: ['.KKKK...', 'KWWWWK..', 'KWWWWK..', 'KWWWWK..', '.KKKKK..', '.....KK.', '......KK', '.......K'],
+            book: ['KKKKKKKK', 'KRRRRRRK', 'KRWWWWRK', 'KRRRRRRK', 'KRWWWWRK', 'KRRRRRRK', 'KRRRRRRK', 'KKKKKKKK'],
+            check: ['........', '.......T', '......TT', 'T....TT.', 'TT..TT..', '.TTTT...', '..TT....', '........']
+        };
+        document.querySelectorAll('[data-s]').forEach(e => { const g = S[e.dataset.s], z = +e.dataset.z; let r = ''; g.forEach((l, y) => [...l].forEach((c, x) => { if (P[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${P[c]}"/>` })); e.innerHTML = `<svg width="${8 * z * 2}" height="${8 * z * 2}" viewBox="0 0 8 8" aria-hidden="true">${r}</svg>` });
+    </script>
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "329ec9c5bbd34fe1a7299f27ff079956"}'>
+        </script>
+    <!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
